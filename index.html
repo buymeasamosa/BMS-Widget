@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BuyMeASamosa</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --primary-orange: #f39c12;
+            /* --bg-color: #fff; */
+            --bg-color: #fafafa;
+            --text-main: #333;
+            --text-muted: #777;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+            width: 100%;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            /* warm gradient */
+            background: radial-gradient(circle at top right, #fff9e6 0%, #fafafa 100%);
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            padding: 40px 20px 20px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .logoarea {
+            display: flex;
+            height: 60px;
+            align-items: center;
+            gap: 12px;
+            padding-right: 20px;
+        }
+
+        .logoarea img {
+            height: 100%;
+            padding: 5px;
+            filter: drop-shadow(0 4px 8px rgba(243, 156, 18, 0.2));
+        }
+
+        header h1 {
+            font-family: "Pacifico", cursive;
+            font-size: 1.8rem;
+            font-weight: 300;
+            color: var(--text-main);
+        }
+
+        .bms-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .upi-id-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #f1f1f1;
+            padding: 10px 20px;
+            border-radius: 12px;
+            margin: 20px 0 30px 0;
+            transition: background 0.2s;
+        }
+
+        #bms-upi-id {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        #bms-upi-id-copy {
+            border: none;
+            background: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            color: var(--primary-orange);
+        }
+
+        #bms-upi-id-copy svg {
+            height: 18px;
+            width: 18px;
+        }
+
+        .qr-code-container {
+            display: flex;
+            width: 100%;
+            background-color: var(--white);
+            border: 1px solid rgba(0,0,0,0.05);
+            max-width: 280px;
+            aspect-ratio: 1/1;
+            justify-content: center;
+            align-items: center;
+            border-radius: 30px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+        }
+
+        .qr-code-cont-main {
+            display: flex;
+            width: 88%;
+            height: 88%;
+            border-radius: 15px;
+            border: 1.5px solid #eee;
+            overflow: hidden;
+        }
+
+        .qr-code-cont-main img {
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .upi-msg {
+            margin: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .qr-code-logo {
+            display: flex;
+            position: absolute;
+            height: 48px;
+            width: 48px;
+            background-color: var(--white);
+            border-radius: 50%;
+            border: 1px solid #eee;
+            align-items: center;
+            justify-content: center;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            padding: 4px;
+        }
+
+        .qr-code-logo img {
+            height: 100%;
+            width: 100%;
+            object-fit: contain;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logoarea">
+            <img src="/assets/image.png" alt="Samosa">
+            <h1>Buy Me A Samosa</h1>
+        </div>
+    </header>
+
+    <div class="bms-container">
+
+        <div class="upi-id-container">
+            <p id="bms-upi-id">example@upi</p>
+
+            <button id="bms-upi-id-copy">
+                <i data-lucide="copy"></i>
+            </button>
+        </div>
+
+        <div class="qr-code-container">
+            <div class="qr-code-cont-main">
+                <img src="/image.png" alt="UPI QR Code">
+            </div>
+            <div class="qr-code-logo">
+                <img src="/assets/image.png" alt="Logo">
+            </div>
+        </div>
+
+        <div class="upi-msg">
+            Scan the QR code using any UPI app
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        const btn = document.getElementById("bms-upi-id-copy");
+        const upi = "example@upi";
+
+        btn.onclick = () => {
+            navigator.clipboard.writeText(upi);
+            
+            // Feedback state
+            btn.innerHTML = '<i data-lucide="check" style="color: #27ae60"></i>';
+            lucide.createIcons();
+
+            setTimeout(() => {
+                btn.innerHTML = '<i data-lucide="copy"></i>';
+                lucide.createIcons();
+            }, 1500);
+        }
+    </script>
+
+</body>
+</html>
